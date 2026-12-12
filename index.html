@@ -1,1 +1,83 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOSIA AI</title><style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
 
+header {
+    padding: 20px;
+    background: #172338;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+main {
+    padding: 20px;
+    text-align: center;
+}
+
+#messages {
+    height: 65vh;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.message {
+    background: #24344d;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+
+form {
+    display: flex;
+    gap: 8px;
+    position: fixed;
+    bottom: 15px;
+    left: 10px;
+    right: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    background: #2478ff;
+    color: white;
+}
+</style></head><body><header>🤖 JOSIA AI</header><main>
+<h2>Bonjour ! Je suis JOSIA AI.</h2>
+<p>Comment puis-je t'aider aujourd'hui ?</p><div id="messages"></div><form id="chat">
+<input id="question" placeholder="Écris ton message..." required>
+<button type="submit">Envoyer</button>
+</form>
+</main><script>
+document.getElementById("chat").onsubmit = function(e) {
+    e.preventDefault();
+
+    let input = document.getElementById("question");
+    let messages = document.getElementById("messages");
+
+    let message = document.createElement("div");
+    message.className = "message";
+    message.textContent = "Toi : " + input.value;
+
+    messages.appendChild(message);
+    input.value = "";
+};
+</script></body>
+          </html>

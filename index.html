@@ -1,8 +1,18 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JOSIA AI</title><style>
+
+<title>JOSIA AI</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -11,73 +21,227 @@ body {
 }
 
 header {
-    padding: 20px;
     background: #172338;
+    padding: 20px;
     font-size: 25px;
     font-weight: bold;
 }
 
+header span {
+    color: #4b91ff;
+}
+
 main {
+    max-width: 800px;
+    margin: auto;
     padding: 20px;
+}
+
+h2 {
     text-align: center;
+    margin-top: 45px;
 }
 
 #messages {
-    height: 65vh;
+    height: 60vh;
     overflow-y: auto;
-    text-align: left;
+    padding-bottom: 20px;
 }
 
 .message {
     background: #24344d;
-    padding: 14px;
-    margin: 12px 0;
+    padding: 15px;
+    margin: 15px 0;
     border-radius: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #2468d9;
 }
 
 form {
-    display: flex;
-    gap: 8px;
     position: fixed;
     bottom: 15px;
     left: 10px;
     right: 10px;
+    display: flex;
+    gap: 8px;
+    max-width: 780px;
+    margin: auto;
 }
 
 input {
     flex: 1;
-    padding: 15px;
-    border-radius: 25px;
+    min-width: 0;
+    padding: 16px;
+    border-radius: 30px;
     border: none;
     outline: none;
+    font-size: 16px;
 }
 
 button {
-    padding: 14px;
     border: none;
-    border-radius: 25px;
+    padding: 14px;
+    border-radius: 30px;
     background: #2478ff;
     color: white;
+    font-size: 15px;
+    cursor: pointer;
 }
-</style></head><body><header>🤖 JOSIA AI</header><main>
+
+button:active {
+    background: #1454bb;
+}
+
+.speak {
+    background: #35445c;
+    margin-top: 8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🤖 <span>JOSIA</span> AI
+</header>
+
+<main>
+
 <h2>Bonjour ! Je suis JOSIA AI.</h2>
-<p>Comment puis-je t'aider aujourd'hui ?</p><div id="messages"></div><form id="chat">
-<input id="question" placeholder="Écris ton message..." required>
+
+<p style="text-align:center">
+Ton assistant intelligent personnel.
+</p>
+
+<div id="messages"></div>
+
+<form id="chat">
+
+<input
+id="question"
+type="text"
+placeholder="Écris ton message..."
+autocomplete="off"
+required
+>
+
 <button type="submit">Envoyer</button>
+
 </form>
-</main><script>
-document.getElementById("chat").onsubmit = function(e) {
+
+</main>
+
+<script>
+
+const messages = document.getElementById("messages");
+const input = document.getElementById("question");
+const chat = document.getElementById("chat");
+
+function afficher(texte, classe) {
+
+    let div = document.createElement("div");
+
+    div.className = "message " + classe;
+
+    div.textContent = texte;
+
+    messages.appendChild(div);
+
+    messages.scrollTop = messages.scrollHeight;
+
+}
+
+function cerveau(question) {
+
+    question = question.toLowerCase().trim();
+
+    if (
+        question.includes("bonjour") ||
+        question.includes("salut") ||
+        question.includes("coucou")
+    ) {
+        return "Bonjour ! Bienvenue sur JOSIA AI. Que puis-je faire pour toi ?";
+    }
+
+    if (
+        question.includes("ton nom") ||
+        question.includes("qui es-tu")
+    ) {
+        return "Je suis JOSIA AI, ton assistant intelligent personnel !";
+    }
+
+    if (question.includes("qui a créé")) {
+        return "J'ai été créé dans le cadre du projet JOSIA AI.";
+    }
+
+    if (
+        question.includes("comment vas-tu") ||
+        question.includes("ça va")
+    ) {
+        return "Je fonctionne parfaitement ! Merci de me demander.";
+    }
+
+    if (question.includes("heure")) {
+        return "Il est actuellement " +
+        new Date().toLocaleTimeString("fr-FR");
+    }
+
+    if (question.includes("date")) {
+        return "Nous sommes le " +
+        new Date().toLocaleDateString("fr-FR");
+    }
+
+    if (question.includes("merci")) {
+        return "Avec plaisir ! Je suis toujours prêt à t'aider.";
+    }
+
+    if (question.includes("aide")) {
+        return "Bien sûr ! Pose-moi une question et je ferai de mon mieux pour t'aider.";
+    }
+
+    if (question.includes("intelligence artificielle")) {
+        return "L'intelligence artificielle permet aux machines d'effectuer des tâches qui nécessitent normalement certaines capacités humaines.";
+    }
+
+    if (question.includes("programmation")) {
+        return "La programmation consiste à donner des instructions à un ordinateur pour réaliser des tâches.";
+    }
+
+    if (question.includes("robot")) {
+        return "Un robot est une machine programmable capable d'effectuer différentes tâches.";
+    }
+
+    if (question.includes("au revoir")) {
+        return "À bientôt ! Merci d'avoir utilisé JOSIA AI.";
+    }
+
+    return "Je ne connais pas encore la réponse à cette question. Mon développement continue pour devenir plus intelligent !";
+}
+
+chat.addEventListener("submit", function(e) {
+
     e.preventDefault();
 
-    let input = document.getElementById("question");
-    let messages = document.getElementById("messages");
+    let question = input.value.trim();
 
-    let message = document.createElement("div");
-    message.className = "message";
-    message.textContent = "Toi : " + input.value;
+    if (question === "") return;
 
-    messages.appendChild(message);
+    afficher("Toi : " + question, "user");
+
+    let reponse = cerveau(question);
+
+    afficher("JOSIA AI : " + reponse, "bot");
+
     input.value = "";
-};
-</script></body>
-          </html>
+
+});
+
+</script>
+
+</body>
+</html>
